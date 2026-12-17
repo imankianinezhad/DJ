@@ -1,0 +1,39 @@
+{
+  "name": "dj-iman",
+  "productName": "DJ IMAN",
+  "version": "1.1.0",
+  "description": "DJ IMAN - music player with segments and transition effects",
+  "main": "main.js",
+  "author": "Iman",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "com.djiman.app",
+    "productName": "DJ IMAN",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "extractor.js"
+    ],
+    "win": {
+      "icon": "app/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
